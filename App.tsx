@@ -5,12 +5,9 @@
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
+import { useCallback } from 'react';
+import { StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -24,13 +21,17 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+
+    const onSubmitEditing = useCallback((event: any) => {
+    console.log("Submitted text:", event.nativeEvent);
+  }, []);
 
   return (
     <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
+      <Text>Example input</Text>
+      <TextInput
+        style={styles.input}
+        onSubmitEditing={onSubmitEditing}
       />
     </View>
   );
@@ -39,7 +40,16 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: 'white',
   },
+  input: {
+    borderWidth: 1,
+    borderColor: "tomato",
+    padding: 10,
+    width: "50%",
+  }
 });
 
 export default App;
