@@ -5,9 +5,10 @@
  * @format
  */
 
-import { useCallback } from 'react';
-import { StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
+import { useCallback, useRef } from 'react';
+import { Keyboard, StatusBar, StyleSheet, Text, TextInput, useColorScheme, View } from 'react-native';
 import {SafeAreaProvider} from 'react-native-safe-area-context';
+import FireTVTextInput from './FireTVTextInput';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -21,17 +22,40 @@ function App() {
 }
 
 function AppContent() {
+  const firstInputRef = useRef<TextInput>(null);
+  const secondInputRef = useRef<TextInput>(null);
 
-    const onSubmitEditing = useCallback((event: any) => {
+  const onSubmitEditingFirst = useCallback(() => {
+    secondInputRef.current?.focus();
+  }, []);
+
+  const onPreviousFirst = useCallback(() => {
+    Keyboard.dismiss();
+  }, []);
+
+  const onSubmitEditingSecond = useCallback((event: any) => {
     console.log("Submitted text:", event.nativeEvent);
+  }, []);
+
+  const onPreviousSecond = useCallback(() => {
+    firstInputRef.current?.focus();
   }, []);
 
   return (
     <View style={styles.container}>
-      <Text>Example input</Text>
-      <TextInput
+      <Text>First input</Text>
+      <FireTVTextInput
+        ref={firstInputRef}
         style={styles.input}
-        onSubmitEditing={onSubmitEditing}
+        onSubmitEditing={onSubmitEditingFirst}
+        onPrevious={onPreviousFirst}
+      />
+      <Text>Second input</Text>
+      <FireTVTextInput
+        ref={secondInputRef}
+        style={styles.input}
+        onSubmitEditing={onSubmitEditingSecond}
+        onPrevious={onPreviousSecond}
       />
     </View>
   );
